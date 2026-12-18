@@ -1,0 +1,43 @@
+/* 仅本插件自有结构与类名；颜色全部继承 DSH 主题 token。 */
+.dsh-attention-seat { display: contents; }
+.dsh-attention-host { flex: none; min-width: 0; }
+.dsh-attention { margin: 2px 0 8px; padding: 0 0 6px; border-bottom: .5px solid var(--dsw-alias-border-l2); }
+.dsh-attention-head {
+  display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0;
+  box-sizing: border-box; padding: 5px 8px; border: 0; border-radius: var(--dsw-radius-sm);
+  background: transparent; color: var(--dsw-alias-label-secondary); font: inherit;
+  font-size: 12px; font-weight: 500; line-height: 18px; text-align: left; cursor: pointer;
+}
+.dsh-attention-head:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }
+.dsh-attention-head:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); }
+.dsh-attention-chevron { flex: none; width: 12px; text-align: center; transition: transform .12s ease; }
+.dsh-attention-chevronOpen { transform: rotate(90deg); }
+.dsh-attention-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dsh-attention-total {
+  flex: none; min-width: 16px; padding: 0 5px; border-radius: 8px; text-align: center;
+  color: var(--dsw-alias-label-secondary); background: var(--dsw-alias-bg-module-platform);
+  font-size: 10px; line-height: 16px; font-variant-numeric: tabular-nums;
+}
+.dsh-attention-group + .dsh-attention-group { margin-top: 4px; }
+.dsh-attention-groupTitle {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 4px 8px 2px 26px; color: var(--dsw-alias-label-caption);
+  font-size: 10px; line-height: 16px; font-weight: 500;
+}
+.dsh-attention-rows { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.dsh-attention-row { min-width: 0; }
+
+/*
+ * 归档管理器会按全局 data-row-key 给“已隐藏工作区”和“只看收藏”模式下的
+ * 所有会话行加隐藏属性。它控制的是下方原生工作区列表；顶部的关注镜像应
+ * 继续显示所有运行/未读项，否则会出现有计数却没有行。原生行标记仍保留，
+ * 因此右键菜单、收藏星标与原生动作扩展继续生效。
+ */
+.dsh-attention-host [data-row-key^="session:"][data-dsham-workspace-hidden="true"],
+.dsh-attention-host [data-row-key^="session:"][data-dsham-favorites-hidden="true"] {
+  display: flex !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsh-attention-chevron { transition: none; }
+}

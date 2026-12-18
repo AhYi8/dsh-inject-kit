@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import React from 'react';
 
 function loadClientInternal() {
   const source = fs.readFileSync(new URL('../lib/client.js', import.meta.url), 'utf8');
@@ -19,8 +20,11 @@ function loadClientInternal() {
   vm.runInNewContext(source, sandbox, { filename: 'lib/client.js' });
   assert.ok(definition && typeof definition.factory === 'function', 'client bundle 应注册到 ModuleLoader');
   // 工厂顶层只保存 React.createElement 引用，不会调用 hooks 或访问 DOM。
+  // 构建入口还会静态引用 ReactDOM 与 DSH 共享模块；此处只验证工厂导出，
+  // 不渲染组件，因此以空模块满足静态 require 即可。
   const exported = definition.factory((name) => {
-    if (name === 'react') return {};
+    if (name === 'react') return React;
+    if (name === 'react/jsx-runtime' || name === 'react-dom' || name === 'react-dom/client' || name.startsWith('@deepseek-ai/')) return {};
     throw new Error(`unexpected require: ${name}`);
   });
   return exported.__internal;
