@@ -1,5 +1,7 @@
 # dsh-inject-kit bundle layer。
-# Host 插件：AGENTS 预设选择 + agent/pre-step 拦截（AGENTS 替换、# 引用快照替换），
+# Host 插件：AGENTS 预设选择 + agent/pre-step 最外层拦截（选区激活时抑制本批次原生
+#   agent-instructions 并只送出选区预设块，含压缩重建与 AGENTS.md 更新；同一预设仍可见时
+#   不逐步骤重复注入；另做 # 引用快照替换），
 #   并把会话标题配置动态下发到 session-title 提供方（设置页 > 注入工具箱 > 会话标题）；
 #   第四项功能「固定身份」：system-prompt/assemble waterfall 拦截，按会话替换或
 #   置空 harness:identity 段（interpolate:false 按字面量送达），下一轮消息即生效。
